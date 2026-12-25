@@ -30,6 +30,9 @@ This is a 1995 port to the PC Engine CD, and the CD was put to good use with the
   daughter sets out on her very first quest, takes a wrong turn, and has to pitch a tent by herself in the snow.
   Aya Hisakawa plays the daughter. The audio drama is subtitled here.
 
+It's a port of the original PC-98 game, so you get the original pixel art, without the divisive redrawn graphics of the
+later *Refine* version.
+
 The story is that the Demon King's armies fall on a city that has grown rich, lazy and wicked, and a wandering swordsman
 saves it by beating the Demon King in single combat. A year later, on a night full of stars, Heaven hands that hero a
 ten-year-old girl to raise as his own. The hero is you. With Cube, your very proper butler, you have eight years to
