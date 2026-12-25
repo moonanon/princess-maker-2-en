@@ -41,13 +41,14 @@ def text_of(data):
     return out
 
 
+WHOLE = re.compile(r'^(?:\{[^}]*\})*[^a-z {].*[.!?"](?:\{[^}]*\})*$', re.S)       # begins and ends a sentence: its rows are its own
 SENTENCE = re.compile(r'[。！？、・‥…]\{00\}$')
 
 
 def front(text):
     """The codes a line begins with, up to the first that prints a name or number: the English may move those."""
     out = ''
-    for m in TOKEN.finditer(OPENING.match(text)[0]):
+    for m in TOKEN.finditer(OPENING.match(text.removesuffix('{00}'))[0]):
         if m[1] and int(m[1], 16) in game.PRINTS:
             break
         out += m[0]
@@ -141,7 +142,12 @@ def make(report, jp, en, entry, wins, sure, table, at=0):
             report.fail('wrap', jp, f'{rows} rows, the Japanese has {was}')
     elif wins:
         width = min(w for w, _ in wins)
+        plain = body + tail
         body = wrap.flow(body + tail, width, table)[:len(body)]
+        if getattr(game, 'unbroken', lambda off, jp: False)(at, jp):
+            body = wrap.breaks(body + tail, width, table)[:len(body)]
+        if WHOLE.search(en) and all(rows != 0 for _, rows in wins):
+            body = wrap.settle(body + tail, plain, [(w, table) for w, _ in wins])[:len(body)]
         for w, rows in wins:
             # Past the last row the window scrolls and nothing waits: no more rows than the window has, or the Japanese used.
             rows = rows and max(rows, max((len(p) for p in wrap.lay(old, w, table)), default=0))
@@ -152,7 +158,7 @@ def make(report, jp, en, entry, wins, sure, table, at=0):
                     report.fail('wrap', jp, why)
         if not sure:
             report.count('lines fitted to a guessed window', 1)
-    elif wrap.size(body + tail, table)[0] > wrap.size(old, table)[0]:
+    elif wrap.size(body.rstrip(b' ') + tail, table)[0] > wrap.size(old, table)[0]:
         report.count('lines wider than the Japanese in a window nobody has seen', 1)
     return body, tail
 

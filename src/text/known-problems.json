@@ -1,7 +1,40 @@
 {
- "allowed": {},
+ "allowed": {
+  "markers 4cca04f203d8f3f1": {
+   "fault": "codes missing {'{1A}': 1}, added {}",
+   "reason": "the English says 'she' or 'her' where the Japanese repeats the name, or names her once more"
+  },
+  "markers 78df299eb7ac6345": {
+   "fault": "codes missing {'{1A}': 1}, added {}",
+   "reason": "the English says 'she' or 'her' where the Japanese repeats the name, or names her once more"
+  },
+  "markers 0132f4f1efe76321": {
+   "fault": "codes missing {'{1A}': 1}, added {}",
+   "reason": "the English says 'she' or 'her' where the Japanese repeats the name, or names her once more"
+  },
+  "markers b83490668bae1d16": {
+   "fault": "codes missing {'{1A}': 1}, added {}",
+   "reason": "the English says 'she' or 'her' where the Japanese repeats the name, or names her once more"
+  },
+  "markers b4734d395439e71b": {
+   "fault": "codes missing {}, added {'{1A}': 1}",
+   "reason": "the English says 'she' or 'her' where the Japanese repeats the name, or names her once more"
+  },
+  "markers 6d9a3f6965e71bd0": {
+   "fault": "codes missing {'{1A}': 1}, added {}",
+   "reason": "the English says 'she' or 'her' where the Japanese repeats the name, or names her once more"
+  },
+  "markers 221253ec6bc86aa9": {
+   "fault": "codes missing {'{1A}': 1}, added {}",
+   "reason": "the English says 'she' or 'her' where the Japanese repeats the name, or names her once more"
+  },
+  "markers c634d055143ec56d": {
+   "fault": "codes missing {'{1A}': 1}, added {}",
+   "reason": "the English says 'she' or 'her' where the Japanese repeats the name, or names her once more"
+  }
+ },
  "counts": {
-  "lines wider than the Japanese in a window nobody has seen": 201,
+  "lines wider than the Japanese in a window nobody has seen": 200,
   "lines fitted to a guessed window": 23,
   "lines still Japanese": 395
  }

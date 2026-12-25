@@ -160,6 +160,50 @@ def breaks(raw, width, table):
     return bytes(raw)
 
 
+CLINGS = {b'a', b'an', b'the', b'to', b'of', b'my', b'your', b'I'}      # reads badly at the end of a row
+
+
+def settle(raw, plain, windows):
+    """A last row of one word takes the word before it down, where that costs no row: an earlier space becomes the newline. `plain`: the
+    string before any row was broken for the window, so a newline of the script itself stays. `windows`: [(width, table)], all must agree."""
+    def shape(s):
+        return [[[bytes(c[2] for c in r).split() for r in p] for p in lay(s, w, t)] for w, t in windows]
+
+    def lone(pages):
+        return {n for n, p in enumerate(pages) if len(p) > 1 and len(p[-1]) == 1}
+
+    raw = bytes(raw)
+    spaces = [i for i, b in enumerate(plain) if b == 0x20]
+    for _ in range(8):
+        now = shape(raw)
+        if not any(map(lone, now)):
+            break
+        best = None
+        for i in reversed(spaces):
+            new = bytearray(raw)
+            new[i] = game.NEWLINE
+            after = next((k for k in spaces if k > i and raw[k] == game.NEWLINE), None)
+            if after is not None:                            # the break this one replaces
+                new[after] = 0x20
+            if raw[i] == game.NEWLINE:
+                continue
+            got = shape(new)
+            if any([len(p) for p in a] != [len(p) for p in b] or not lone(b) <= lone(a) or
+                   any(len(r) < 2 <= len(q) for p, o in zip(b, a) for r, q in zip(p, o)) for a, b in zip(now, got)) \
+                    or all(lone(a) == lone(b) for a, b in zip(now, got)):
+                continue
+            if any(kind in ('wide', 'cut') for w, t in windows for kind, _ in faults(bytes(new), w, None, t)):
+                continue
+            best = best or new
+            if plain[:i].split()[-1:] and plain[:i].split()[-1] not in CLINGS:
+                best = new
+                break
+        if best is None:
+            break
+        raw = bytes(best)
+    return raw
+
+
 def faults(raw, width, rows, table):
     """What is wrong with a string in a window of width px and rows (None: not known, 0: one row the engine never breaks). [(kind, text)]"""
     out = []
