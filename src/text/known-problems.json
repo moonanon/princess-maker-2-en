@@ -1,0 +1,8 @@
+{
+ "allowed": {},
+ "counts": {
+  "lines wider than the Japanese in a window nobody has seen": 201,
+  "lines fitted to a guessed window": 23,
+  "lines still Japanese": 395
+ }
+}

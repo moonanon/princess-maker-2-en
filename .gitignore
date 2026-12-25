@@ -1,0 +1,41 @@
+# ROMs, savestates and build output
+*.bin
+*.cue
+*.iso
+*.chd
+*.sav
+*.mss
+roms/
+build/
+__pycache__/
+.show-your-work/
+
+# Local only
+reference/
+src/text/*
+!src/text/script-en.json
+!src/text/drama-en.tsv
+!src/text/opening-en.tsv
+!src/text/known-problems.json
+!src/text/windows-seen.json
+!src/text/windows-code.json
+
+# Local build output; nothing is released as a patch
+dist/
+*.xdelta
+
+# Tools: only what is listed here is part of the repo
+tools/*
+!tools/README.md
+!tools/build.py
+!tools/game.py
+!tools/gfx
+!tools/rom
+!tools/text
+tools/gfx/*
+!tools/gfx/.gitkeep
+!tools/gfx/*.py
+tools/rom/*
+!tools/rom/*.py
+tools/text/*
+!tools/text/*.py
